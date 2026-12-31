@@ -1,8 +1,6 @@
 import pandas as pd
 
-df = pd.read_csv("employees_messy.csv",index_col="employee_id")
-
-#print(df.loc[135])
+df = pd.read_csv("/data sheet/employees_messy.csv",index_col="employee_id")
 
 # Remove Leading and Trailing spaces from name column
 df['name'] = df['name'].str.strip()
@@ -57,8 +55,4 @@ df['join_date'] = pd.to_datetime(df['join_date'], format='mixed', dayfirst=True)
 #drop duplicates based on employee_id column
 df = df.drop_duplicates(subset=['name','department','join_date'])
 
-df.to_csv("employees_cleaned.csv", index=True)
-#print(df['join_date'].loc[141:191]) 
-
-#df[name] = pd.tostring(df['name'].str.strip())
-#print(df[name].loc[141:184])
+df.to_csv("/data sheet/employees_cleaned.csv", index=True)
