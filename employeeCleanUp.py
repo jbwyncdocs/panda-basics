@@ -1,15 +1,15 @@
 import pandas as pd
 
-df = pd.read_csv("/data sheet/employees_messy.csv",index_col="employee_id")
+df = pd.read_csv("data_sheet/employees_messy.csv",index_col="employee_id")
 
 # Remove Leading and Trailing spaces from name column
 df['name'] = df['name'].str.strip()
 
-# Get the Age of employees whose age is greater than 0 into filtered_data
-filtered_age = df[(df['age']>0)]
+# filter the DataFrame to get employees whose age is greater than 0 and less than 100
+df = df[(df['age']>0) & (df['age']<100)]
 
 #use fillna to fill the NaN values in age column with the mean of the age column
-df['age'] = df['age'].fillna(filtered_age['age'].mean().round(0))
+df['age'] = df['age'].fillna(df['age'].mean().round(0))
 
 # use fillna to fill the department column with 'Unknown' where it is null or empty
 df['department'] = df['department'].fillna('Unknown')
@@ -36,7 +36,7 @@ df['city'] = df['city'].str.title()
 df['experience_years'] = df['experience_years'].fillna(0)
 
 # use fillna to fill the salary_usd column with '0' where it is null or empty
-df['salary_usd'] = df['salary_usd'].fillna(0)
+df['salary_usd'] = df['salary_usd'].fillna('0')
 
 # remove currency symbols and commas from salary column and convert to float
 df['salary_usd'] = (df['salary_usd'].astype(str).str.replace(r'[\$,]', '', regex=True).str.strip())
@@ -55,6 +55,4 @@ df['join_date'] = pd.to_datetime(df['join_date'], format='mixed', dayfirst=True)
 #drop duplicates based on employee_id column
 df = df.drop_duplicates(subset=['name','department','join_date'])
 
-df.to_csv("/data sheet/employees_cleaned.csv", index=True)
-
-#pull request testing
+df.to_csv("data_sheet/employees_cleaned.csv", index=True)
